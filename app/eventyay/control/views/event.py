@@ -1995,8 +1995,8 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
         else:
             plugins_active = self.request.event.get_plugins()
             payment_plugins = {
-                'eventyay.plugins.stripe',
-                'eventyay.plugins.paypal',
+                'eventyay_stripe',
+                'eventyay_paypal',
                 'eventyay.plugins.manualpayment',
             }
             if not payment_plugins.intersection(plugins_active):
@@ -2091,22 +2091,22 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
             self.request.event.settings.ticket_download = False
 
         if form.cleaned_data.get('payment_stripe__enabled', None):
-            if 'eventyay.plugins.stripe' not in plugins_active:
+            if 'eventyay_stripe' not in plugins_active:
                 self.request.event.log_action(
                     'eventyay.event.plugins.enabled',
                     user=self.request.user,
-                    data={'plugin': 'eventyay.plugins.stripe'},
+                    data={'plugin': 'eventyay_stripe'},
                 )
-                plugins_active.append('eventyay.plugins.stripe')
+                plugins_active.append('eventyay_stripe')
 
         if form.cleaned_data.get('payment_paypal__enabled', None):
-            if 'eventyay.plugins.paypal' not in plugins_active:
+            if 'eventyay_paypal' not in plugins_active:
                 self.request.event.log_action(
                     'eventyay.event.plugins.enabled',
                     user=self.request.user,
-                    data={'plugin': 'eventyay.plugins.paypal'},
+                    data={'plugin': 'eventyay_paypal'},
                 )
-                plugins_active.append('eventyay.plugins.paypal')
+                plugins_active.append('eventyay_paypal')
 
         if form.cleaned_data.get('payment_manualpayment__enabled', None):
             if 'eventyay.plugins.manualpayment' not in plugins_active:
